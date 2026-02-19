@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - FarmCart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 80px;
+            padding-bottom: 100px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #4CAF50;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            font-size: 1.5em;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-center {
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: white;
+            color: #4CAF50;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        /* Container */
+        .container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #45a049;
+        }
+
+        /* Product Details */
+        .product-detail {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .product-image {
+            text-align: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .product-info h1 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .product-rating {
+            color: #f39c12;
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .product-price {
+            font-size: 2em;
+            color: #4CAF50;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .product-details-info {
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .product-details-info p {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+
+        .product-details-info strong {
+            color: #4CAF50;
+        }
+
+        .product-description {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: #666;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .quantity-selector label {
+            font-weight: bold;
+        }
+
+        .quantity-selector input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #4CAF50;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .add-to-cart-btn,
+        .order-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .add-to-cart-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #0b7dda;
+            transform: scale(1.05);
+        }
+
+        .order-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .order-btn:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .farmer-info {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .farmer-info h3 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-left, .nav-center, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .product-info h1 {
+                font-size: 1.5em;
+            }
+
+            .product-price {
+                font-size: 1.5em;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .product-container {
+                padding: 15px;
+            }
+
+            .product-info h1 {
+                font-size: 1.3em;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="/static/logo.png" alt="Logo" class="logo">
+            <span class="brand">FarmCart</span>
+        </div>
+        <div class="nav-center">
+           <form action="/search" method="GET" style="width: 100%;">
+    <input type="text" name="q" placeholder="Search products..." class="search-bar">
+</form>
+
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn" onclick="window.location.href='/'">Home</button>
+            <button class="nav-btn" onclick="window.location.href='/products'">Products</button>
+            <button class="nav-btn" onclick="window.location.href='/login'">Login</button>
+            <button class="nav-btn" onclick="window.location.href='/cart'">🛒 Cart</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <a href="/products" class="back-btn">← Back to Products</a>
+
+        <div class="product-detail">
+            <div class="product-container">
+                <!-- Product Image -->
+                <div class="product-image">
+                    <img src="{{ product.photo_path or '/static/images/product-default.jpg' }}" alt="{{ product.name }}">
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1>{{ product.name }}</h1>
+                    
+                    <div class="product-rating">
+                        ★★★★★ (5.0 / 5 - 128 reviews)
+                    </div>
+
+                    <div class="product-price">
+                        ₹{{ product.price_per_unit }} per unit
+                    </div>
+
+                    <div class="product-details-info">
+                        <p><strong>Grade:</strong> {{ product.grade }}</p>
+                        <p><strong>Category:</strong> {{ product.category }}</p>
+                        <p><strong>Available Quantity:</strong> {{ product.quantity_available }} units</p>
+                        <p><strong>Location:</strong> {{ product.location }}</p>
+                        <p><strong>Posted on:</strong> {{ product.created_at.strftime('%d-%m-%Y') if product.created_at else 'N/A' }}</p>
+                    </div>
+
+                    <div class="product-description">
+                        <strong>Description:</strong><br>
+                        {{ product.description or 'Fresh farm product directly from local farmers. High quality and best taste guaranteed!' }}
+                    </div>
+
+                    <form method="POST" action="/add-to-cart/{{ product.id }}">
+    <div class="quantity-selector">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" min="1" value="1">
+        <span>units</span>
+    </div>
+
+    <div class="action-buttons">
+        <button type="submit" class="add-to-cart-btn">🛒 Add to Cart</button>
+        <button type="button" class="order-btn" onclick="window.location.href='/order/{{ product.id }}'">Order Now</button>
+    </div>
+</form>
+
+
+                    <div class="farmer-info">
+                        <h3>👨‍🌾 Farmer Details</h3>
+                        <p><strong>Name:</strong> {{ product.farmer.name if product.farmer else 'Unknown' }}</p>
+                        <p><strong>Email:</strong> {{ product.farmer.email if product.farmer else 'N/A' }}</p>
+                        <p><strong>Phone:</strong> {{ product.farmer.phone if product.farmer else 'N/A' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

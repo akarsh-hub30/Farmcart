@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View User - FarmCart</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .user-details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .user-details h2 { color: #4CAF50; }
+        .user-details p { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="user-details">
+        <h2>User Details</h2>
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Role:</strong> {{ user.role }}</p>
+        <p><strong>Phone:</strong> {{ user.phone or 'N/A' }}</p>
+        <a href="/admin/dashboard">Back to Dashboard</a>
+    </div>
+</body>
+</html>

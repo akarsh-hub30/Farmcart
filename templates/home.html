@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmCart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding-top: 80px;
+            padding-bottom: 200px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #4CAF50;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .brand {
+            font-size: 1.5em;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-center {
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: white;
+            color: #4CAF50;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background-color: #f0f0f0;
+            transform: scale(1.05);
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px;
+        }
+
+        .info-section {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease;
+        }
+
+        .info-section h2 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .banner {
+            width: 100%;
+            max-height: 300px;
+            object-fit:fill;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .products-section {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .products-section h2 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;;
+        }
+
+        .products-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 10px 0;
+        }
+
+        .product-card {
+            min-width: 200px;
+            background: white;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: slideIn 0.5s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .product-card h3 {
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .product-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Category Buttons Section */
+        .category-section {
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .category-section h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .category-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            padding: 12px 25px;
+            border: 2px solid #4CAF50;
+            border-radius: 25px;
+            background-color: white;
+            color: #4CAF50;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .cat-btn:hover {
+            background-color: #4CAF50;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .cat-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #4CAF50;
+            color: white;
+            padding: 30px 20px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-content div {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .footer-content p {
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+
+        .footer-content a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-content a:hover {
+            color: #f0f0f0;
+        }
+
+        .follow-us img {
+            width: 35px;
+            height: 35px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .follow-us img:hover {
+            transform: scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+                padding-bottom: 250px;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-left, .nav-center, .nav-right {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-bar {
+                width: 100%;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+            }
+
+            .products-slider {
+                flex-direction: column;
+            }
+
+            .product-card {
+                min-width: 100%;
+            }
+
+            .category-buttons {
+                flex-direction: column;
+            }
+
+            .cat-btn {
+                width: 100%;
+            }
+
+            .footer {
+                position: static;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 10px 10px;
+            }
+
+            .brand {
+                font-size: 1.2em;
+            }
+
+            .search-bar {
+                padding: 8px;
+                font-size: 0.9em;
+            }
+
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 0.85em;
+            }
+
+            .cat-btn {
+                padding: 10px 15px;
+                font-size: 0.85em;
+            }
+
+            .category-section h2 {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="/static/logo.png" alt="Logo" class="logo">
+            <span class="brand">FarmCart</span>
+        </div>
+        <div class="nav-center">
+            <form action="/search" method="GET" style="width: 100%;">
+    <input type="text" name="q" placeholder="Search products..." class="search-bar">
+</form>
+
+        </div>
+        <div class="nav-right">
+            <button class="nav-btn" onclick="window.location.href='/products'">Products</button>
+            <button class="nav-btn" onclick="window.location.href='/login'">Login</button>
+            <button class="nav-btn" onclick="window.location.href='/register'">Register</button>
+            <button class="nav-btn" onclick="window.location.href='/cart'">🛒 Cart</button>
+
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <section class="info-section">
+            <h2>About FarmCart</h2>
+            <p>FarmCart connects farmers directly with customers, ensuring fresh and high-quality products.</p>
+            <img src="/static/banner.jpeg" alt="Farm Banner" class="banner">
+        </section>
+
+        <section class="products-section">
+            <h2>Featured Products</h2>
+            <div class="products-slider">
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8VkVHRVRBQkxFU3xlbnwwfHwwfHx8MA%3D%3D" alt="Product 1">
+                    <h3>VEGETABLES</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>Farmer TO Customer</p>
+                    <p>Rating: ★★★★★</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8ZnJ1aXRzfGVufDB8fDB8fHww" alt="Product 2">
+                    <h3>FRUITS</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>FarmeR TO Customer</p>
+                    <p>Rating: ★★★★☆</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://plus.unsplash.com/premium_photo-1726750862897-4b75116bca34?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fGdyYWluc3xlbnwwfHwwfHx8MA%3D%3D" alt="Product 3">
+                    <h3>FOOD GRAINS</h3>
+                    <p>Grade:A,B,C</p>
+                    <p>Farmer TO Customer</p>
+                    <p>Rating: ★★★★★</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://plus.unsplash.com/premium_photo-1664007711018-d7cb92e664b1?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHVsc2VzfGVufDB8fDB8fHww" alt="Product 4">
+                    <h3>PULSES</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>FarmeR TO Customer</p>
+                    <p>Rating: ★★★★☆</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://images.unsplash.com/photo-1716816211590-c15a328a5ff0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c3BpY2VzfGVufDB8fDB8fHww" alt="Product 5">
+                    <h3>INDIAN SPICES</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>Farmer TO Customer</p>
+                    <p>Rating: ★★★☆☆</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://plus.unsplash.com/premium_photo-1677247567623-78a3f4b26bb3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Product 6">
+                    <h3>ORGANIC EGGS</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>Farmer TO Customer</p>
+                    <p>Rating: ★★★★★</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://media.istockphoto.com/id/478287121/photo/chickens-on-traditional-free-range-poultry-farm.webp?a=1&b=1&s=612x612&w=0&k=20&c=LjPnDbVU_g3DVIcT8AUqzxPWk1lxdGTHt8jV9juWfQk=" alt="Product 6">
+                    <h3>ORGANIC CHICKENS</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>Farmer TO Customer</p>
+                    <p>Rating: ★★★★★</p>
+                </div>
+                <div class="product-card" onclick="window.location.href='/products'">
+                    <img src="https://images.unsplash.com/photo-1719499552277-04dcd1ea1f5a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8SFlCUklEJTIwREFJUlklMjBQUk9EVUNUU3xlbnwwfHwwfHx8MA%3D%3D" alt="Product 6">
+                    <h3>HYBRID DAIRY PRODUCTS</h3>
+                    <p>Grade: A,B,C</p>
+                    <p>Farmer TO Customer</p>
+                    <p>Rating: ★★★★★</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Section -->
+        <section class="category-section">
+            <h2>Shop by Category</h2>
+            <div class="category-buttons">
+                <button class="cat-btn" onclick="filterByCategory('fresh')">🌱 Fresh</button>
+                <button class="cat-btn" onclick="filterByCategory('cost-effective')">💰 Cost Effective</button>
+                <button class="cat-btn" onclick="filterByCategory('organic')">🌿 Organic</button>
+                <button class="cat-btn" onclick="filterByCategory('seasonal')">🌻 Seasonal</button>
+                <button class="cat-btn" onclick="filterByCategory('local')">📍 Local</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:info@farmcart.com">info@farmcart.com</a></p>
+            <p>Phone: +91 1234567890</p>
+        </div>
+        <div class="support-info">
+            <h3>Support Us</h3>
+            <p>Support our farmers and enjoy fresh products.</p>
+        </div>
+        <div class="follow-us">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="https://facebook.com/yourfarmcartpage" target="_blank" title="Facebook">
+                    <img src="data:image/png;base64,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" alt="Facebook">
+                </a>
+                <a href="https://twitter.com/yourfarmcarthandle" target="_blank" title="Twitter">
+                    <img src="data:image/png;base64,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" alt="Twitter">
+                </a>
+                <a href="https://instagram.com/ks.akarsh" target="_blank" title="Instagram">
+                    <img src="data:image/jpeg;base64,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" alt="Instagram">
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+    <script src="script.js"></script>
+    <script>
+        function filterByCategory(category) {
+            console.log('Filtering by: ' + category);
+            // Add your filtering logic here
+            alert('Filtering by: ' + category);
+        }
+    </script>
+</body>
+</html>

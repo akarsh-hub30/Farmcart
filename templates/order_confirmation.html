@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - FarmCart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .confirmation-container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideIn 0.5s ease;
+        }
+
+        .success-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 0.6s ease;
+        }
+
+        .confirmation-header h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .confirmation-header p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .order-details {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .detail-row strong {
+            color: #4CAF50;
+        }
+
+        .detail-row.total {
+            border-top: 2px solid #4CAF50;
+            padding-top: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #4CAF50;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1em;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+
+        .btn-secondary {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #0b7dda;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .confirmation-container {
+                padding: 30px 20px;
+            }
+
+            .confirmation-header h1 {
+                font-size: 1.5em;
+            }
+
+            .success-icon {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="success-icon">✅</div>
+
+        <div class="confirmation-header">
+            <h1>Order Confirmed!</h1>
+            <p>Thank you for your purchase</p>
+        </div>
+        <p>Your order has been placed.</p>
+<a href="/track-order/{{ order.id }}">Track this order</a>
+
+        <div class="order-details">
+            <div class="detail-row">
+                <strong>Order ID:</strong>
+                <span>#{{ order.id }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Order Date:</strong>
+                <span>{{ order.order_date.strftime('%d-%m-%Y') if order.order_date else 'N/A' }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Delivery Address:</strong>
+                <span>{{ order.delivery_address }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Payment Method:</strong>
+                <span>{{ order.payment_method.upper() }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Delivery Method:</strong>
+                <span>{{ order.delivery_method.upper() }}</span>
+            </div>
+            <div class="detail-row">
+                <strong>Status:</strong>
+                <span style="color: #4CAF50;">{{ order.status.upper() }}</span>
+            </div>
+            <div class="detail-row total">
+                <strong>Total Amount:</strong>
+                <span>₹{{ order.total_amount }}</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary" onclick="window.location.href='/'">← Back to Home</button>
+            <button class="btn btn-secondary" onclick="window.location.href='/products'">Continue Shopping</button>
+        </div>
+    </div>
+</body>
+</html>

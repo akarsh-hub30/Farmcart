@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <h1>Feedback</h1>
+    <form method="POST">
+        <textarea name="message" placeholder="Your feedback" required></textarea><br>
+        <input type="submit" value="Submit">
+    </form>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

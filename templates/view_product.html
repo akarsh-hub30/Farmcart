@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Product - FarmCart</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .product-details { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .product-details h2 { color: #4CAF50; }
+        .product-details p { margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="product-details">
+        <h2>Product Details</h2>
+        <p><strong>Name:</strong> {{ product.name }}</p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Grade:</strong> {{ product.grade }}</p>
+        <p><strong>Price:</strong> ₹{{ product.price_per_unit }}</p>
+        <p><strong>Quantity:</strong> {{ product.quantity_available }}</p>
+        <p><strong>Location:</strong> {{ product.location }}</p>
+        <p><strong>Description:</strong> {{ product.description or 'N/A' }}</p>
+        <a href="/admin/dashboard">Back to Dashboard</a>
+    </div>
+</body>
+</html>
